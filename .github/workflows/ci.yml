@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [dev, main]
+  push:
+    branches: [dev, main]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  ci:
+    uses: Kaynshin/optiond-ci/.github/workflows/ci-web.yml@main
+    with:
+      package_manager: npm
+      node_version: '22'
+      run_lint: false
+      run_typecheck: false
+      run_tests: true
+      test_cmd: npm run build && npm test
+      run_build: true
+      build_cmd: npm run build-storybook
+      run_ui_guard: false
+      run_docker_build: false
+    secrets: inherit
